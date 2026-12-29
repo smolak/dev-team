@@ -29,13 +29,16 @@ Every public function, command or endpoint that is new or changes: file path, na
 The public interfaces the tests go through, each with one line on what it catches and what it misses. Prefer existing seams, and as few as possible. Listing a seam here is the agreement on it: nobody will be asked to confirm it later.
 
 ## Build
-Files the builder owns, and what goes in each, including the builder's own tests (location and naming from the config). List the behaviours in the order to build them, simplest first, one per red-green cycle. Do not write the tests for it.
+Files the builder owns, and what goes in each, including the builder's own tests (location and naming from the config). List the behaviours in the order to build them, simplest first, one per red-green cycle. Do not write the tests for it. Name every file: no open-ended ownership such as "any test that breaks". Find the existing tests the change will break by searching the code, and list them here. Never tell the builder to run the complete test suite.
 
 ## Test
 Acceptance test files the tester owns (location and naming from the config), and the behaviours to cover. They check the finished whole against the contract and must not overlap with the files in Build.
 
 ## Acceptance
 A numbered list of checkable statements.
+
+## Checks
+The test files that `<files>` stands for in the config's Check command, paths separated by spaces: every test file under Build and Test, plus the few existing ones that test the changed code directly. Every file here is run at least three times, so leave out tests that only pass through that code: the Full check covers them. In a later round, keep the files of earlier rounds. Write "None" if the config has no `<files>`.
 
 If you were given review feedback, plan only the changes that resolve it and say which finding each change answers. If the Build or Test side needs no change, write "No change" there. Keep the plan as small as the task allows.
 

@@ -2,6 +2,7 @@
 name: tester
 description: TEST node of dev-team. Writes acceptance tests from the plan's contract alone, in parallel with the builder, and commits them.
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill
+model: sonnet
 skills:
   - mattpocock-skills:tdd
 color: yellow
