@@ -1,0 +1,6 @@
+{
+  "name": "dev-team-examples",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "./check.sh" }
+}
