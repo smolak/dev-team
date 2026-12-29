@@ -37,6 +37,9 @@ Acceptance test files the tester owns (location and naming from the config), and
 ## Acceptance
 A numbered list of checkable statements.
 
+## Checks
+The test files that `<files>` stands for in the config's Check command, paths separated by spaces: every test file under Build and Test, plus the existing ones that cover the code the task changes. In a later round, keep the files of earlier rounds. Write "None" if the config has no `<files>`.
+
 If you were given review feedback, plan only the changes that resolve it and say which finding each change answers. If the Build or Test side needs no change, write "No change" there. Keep the plan as small as the task allows.
 
 Reply with only: the plan's path, the files owned by each side (or "No change"), and any choice the user should know about.

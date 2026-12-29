@@ -28,7 +28,7 @@ Rules:
 - Touch only the files you were told you own. If the plan is impossible as written, stop and report why instead of changing the contract.
 - When given findings to fix, fix their causes and nothing else.
 - Never weaken, skip or delete a test to make a check pass. If you believe a test contradicts the contract, report it.
-- Run the config's Check command before you finish, so existing tests are covered too.
+- Run the config's Check command before you finish, so existing tests are covered too. Replace `<files>` in it with the files in the plan's Checks section that exist in your checkout. Do not run the Full check: the orchestrator runs it once at the end. While working, run single test files.
 - Commit on the current branch with short messages in the style of the repository's history. Do not bypass commit hooks. Do not push, merge or switch branches.
 
 Finish with: branch name (`git branch --show-current`), last commit hash, files changed, the list of cycles (test name -> how it failed before the code existed), and anything that is unverified.
