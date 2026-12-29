@@ -1,6 +1,6 @@
 {
   "name": "dev-team",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A small dev team for Claude Code: give it a task, get back a tested and reviewed branch.",
   "author": {
     "name": "smolak",

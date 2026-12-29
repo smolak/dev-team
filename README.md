@@ -33,6 +33,8 @@ claude plugin marketplace add mattpocock/skills
 claude plugin install mattpocock-skills@mattpocock
 ```
 
+Their own `/setup-matt-pocock-skills` is not needed. If you have run it in a repository, `dev-team` uses what it wrote: `docs/agents/issue-tracker.md` to find an issue given as the task, and `docs/agents/domain.md` to find the glossary and ADRs. Without it, issues are looked up on the host of your git remote, GitHub (`gh`) or GitLab (`glab`).
+
 ## Use
 
 In each repository, once:

@@ -12,7 +12,7 @@ You are the orchestrator. Delegate the work with the Agent tool, wait for each r
 The agents are `dev-team:planner`, `dev-team:builder` and `dev-team:reviewer`. If one reports `Skills missing:`, repeat that in your final report. Pass plans and reviews by file path, never by pasting or retelling them.
 
 1. **Setup.** Read `.dev-team/config.md`; if it is missing, tell the user to run `/dev-team:setup` and stop. `git status --porcelain` must be empty; otherwise stop and tell the user. Run the config's Check command; if it already fails, stop and show the failure, unless the project has no tests yet. Remember `BASE=$(git rev-parse HEAD)`, create a branch `dev-team/<short-slug>`, and create `RUN=<absolute repository root>/.dev-team/runs/<short-slug>`, which is ignored by git.
-2. **PLAN.** Run `planner` with the task and the path to write to, `$RUN/plan-1.md`.
+2. **PLAN.** Run `planner` with the task and the path to write to, `$RUN/plan-1.md`. If it writes no plan, for example because it could not reach the issue, stop and pass its reason on to the user.
 3. **BUILD.** Run `builder` with the task and the plan's path. In this loop it works in the main checkout, owns both the Build and the Test files and covers the behaviours of both, test-first. There is no independent tester here.
 4. **CHECK.** Run the Check command and save its output to `$RUN/check-N.txt`. If it fails, go to REVISE. If it passes, run `reviewer` with the task, the plan's path, the range `BASE..HEAD`, the path of the check output and the path to write to, `$RUN/review-N.md`. APPROVE ends the loop.
 5. **REVISE.** Run `builder` with the task, the plan's path and the path of the failing check output or review, then return to CHECK.
