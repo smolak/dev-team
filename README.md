@@ -84,6 +84,7 @@ The builder and the tester never see each other's work, so `/dev-team:build` pro
 
 - Claude moves between the steps by following the skill's instructions, not hard-coded logic.
 - `planner` and `reviewer` have Bash and Write, so not changing your project is an instruction to them, not something enforced.
+- In `claude -p`, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. By default it waits at most 10 minutes for agents in the background, then stops them and still exits with code 0. An interactive session does not need this.
 - One round of `/dev-team:build` is at least six agent runs. For small edits, use a normal session.
 - Worktrees do not contain files ignored by git, such as `.env` or `node_modules`. The Prepare command in the config installs dependencies.
 - The tester's commit fails its tests until it is merged with the code. If a commit hook runs the tests, setup asks whether the tester may bypass it.
