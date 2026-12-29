@@ -1,0 +1,17 @@
+{
+  "name": "dev-team",
+  "version": "0.1.0",
+  "description": "A small dev team for Claude Code: give it a task, get back a tested and reviewed branch.",
+  "author": {
+    "name": "smolak",
+    "url": "https://github.com/smolak"
+  },
+  "repository": "https://github.com/smolak/dev-team",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "tdd",
+    "code-review",
+    "workflow"
+  ]
+}

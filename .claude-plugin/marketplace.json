@@ -1,0 +1,14 @@
+{
+  "name": "dev-team",
+  "description": "Marketplace for the dev-team plugin.",
+  "owner": {
+    "name": "smolak"
+  },
+  "plugins": [
+    {
+      "name": "dev-team",
+      "source": "./",
+      "description": "A small dev team for Claude Code: give it a task, get back a tested and reviewed branch."
+    }
+  ]
+}
